@@ -363,10 +363,10 @@ penting: pool aksesibel hanya $10.000 dan fit buruk. Bila 3 pemenang per track
 
 | # | Risiko | Dampak bila terjadi | Mitigasi (sudah dirancang / aksi) |
 |---|---|---|---|
-| R1 | **Yahoo 429** di IP runner GitHub (tercatat parent) | Keeper gagal ambil harga → settle tertunda | Stooq sebagai PRIMER (jarang rate-limit, tanpa key); Yahoo hanya fallback; retry + backoff; snapshot kemarin sebagai carry darurat |
-| R2 | **Nasdaq lag ~1 hari** (tercatat parent) | Harga "kemarin" dipakai sebagai "hari ini" | Nasdaq hanya fallback lapis-3; bila semua sumber gagal → carry close terakhir + tandai eksplisit "carried" di app + snapshot (jangan pura-pura fresh) |
+| R1 | **Yahoo 429** di IP runner GitHub (tercatat parent) | Keeper gagal ambil harga → settle tertunda | Stooq sebagai PRIMER (jarang rate-limit, tanpa key); Yahoo hanya fallback; retry + backoff; snapshot kemarin sebagai carry darurat. **Update 8 Des: Stooq TIMEOUT dari VM (20 detik, 0 byte) — keeper diubah jadi PARALLEL RACE semua sumber + timeout 15 detik; uji live 47 detik, 20/20 harga via Yahoo.** |
+| R2 | **Nasdaq lag ~1 hari** (tercatat parent) | Harga "kemarin" dipakai sebagai "hari ini" | Nasdaq hanya fallback lapis-3; bila semua sumber gagal → carry close terakhir + tandai eksplisit "carried" di app + snapshot (jangan pura-pura fresh). **Verifikasi 8 Des: Nasdaq 200, data nyata, lag terlihat (close terakhir 4 Des saat dicek 7 Des malam).** |
 | R3 | Stooq mengubah format / down | Keeper gagal total hari itu | Parser defensif (validasi 10 ticker lengkap, tolak partial); fallback berlapis; alert di log Actions; settle bisa dijalankan manual dari VM dengan harga yang sama |
-| R4 | **Faucet Base Sepolia** butuh login/CAPTCHA | Tidak bisa deploy / keeper kehabisan gas | Coba faucet tanpa-auth dulu (Chainlink/QuickNode/Alchemy); bila mentok → parent bantu via browser Boy; gas Sepolia murah — 1 deploy + ~5 settle/minggu ≈ receh; siapkan 2 faucet cadangan |
+| R4 | **Faucet Base Sepolia** butuh login/CAPTCHA | Tidak bisa deploy / keeper kehabisan gas | **TERVERIFIKASI 8 Des: faucet PoW pk910 (saldo ~9,26 ETH) MENOLAK via API — `INVALID_CAPTCHA: captcha token missing`. Faucet tanpa-auth TIDAK ADA yang berhasil. → BUTUH BROWSER (parent/Boy): Coinbase faucet / Alchemy / QuickNode / Google Cloud faucet, ke alamat `0x38320A9F78f369aa310fD994A54f99aA17d23bAb`. Gas Sepolia murah — 1 deploy + ~5 settle/minggu ≈ receh.** |
 | R5 | Keeper key bocor / hilang | Settle berhenti / orang lain settle | Key hanya di `.secrets/` (gitignored, chmod 600) + GitHub Secret; TIDAK PERNAH di laporan/chat/commit; keeper hanya bisa `settleWeek` (tanpa akses dana — kontrak tidak menyimpan dana) |
 | R6 | **Verifikasi identitas pemenang** (W-8BEN, ID, 7 hari) | Hadiah hangus bila telat/gagal | Siapkan dokumen lebih awal; kanal KYC Boy sudah ada (chat KYC); respons ≤7 hari adalah tugas parent + Boy |
 | R7 | Rubrik juri tidak diterbitkan | Salah optimasi | Optimasi ke 6 sinyal terlihat (§3.1); demo + build-in-public + produk yang bisa dicoba — bukan tebak-tebakan rubrik |
@@ -385,6 +385,21 @@ penting: pool aksesibel hanya $10.000 dan fit buruk. Bila 3 pemenang per track
 - 10 Des: deploy Sepolia + app live + smoke live.
 - 11 Des: poles + naskah video Loom + draft post X + verifikasi form submit.
 - 12 Des: SUBMIT (form + video X oleh Boy) — buffer 1 hari.
+
+## 5b. Status build (8 Des ~03:15 WIB — terverifikasi)
+
+- **Kontrak:** `src/BullDraft.sol` selesai. **18/18 tes Foundry hijau.**
+- **Keeper:** `scripts/keeper/fetch-prices.mjs` — uji live 8 Des: 47 detik, 20/20 harga
+  nyata via Yahoo (Stooq timeout dari VM, Nasdaq OK). Snapshot `data/prices/2026-12-07.json`.
+- **E2E Anvil (harga nyata):** deploy → 3 draft → settle → leaderboard **HIJAU**.
+  Leaderboard: Bob **-85** / Alice **-232** / Carol **-310** bps — sama persis dengan
+  hitungan tangan. Portfolio Alice: NVDA/AAPL/TSLA/GOOGL/META, return
+  [-680, +74, -1065, +110, +398] bps, skor -232, scored=true.
+- **App:** Vite + React + viem, `npm run build` sukses.
+- **Repo:** https://github.com/aldyferdiansyah3-lang/bulldraft — commit `5766271` (main).
+- **TERTAHAN:** (1) faucet Sepolia ETH = 0 — faucet PoW pk910 menolak tanpa captcha,
+  butuh browser (lihat R4); (2) deploy kontrak Sepolia menunggu faucet; (3) deploy app
+  Netlify menunggu token CLI; (4) form submit belum terkonfirmasi (parent cek browser).
 
 ## 6. Yang masih tertahan / butuh parent
 

@@ -10,9 +10,13 @@
 
 ## Status faucet
 
-- Saldo awal: 0 ETH (dicek 8 Des 2026).
-- Faucet dicoba: (isi sesudah percobaan — Chainlink/QuickNode/Alchemy/Coinbase).
-- Bila semua faucet tanpa-auth mentok → butuh browser (parent/Boy).
+- Saldo awal: 0 ETH (dicek 8 Des 2026, Base Sepolia chain 84532).
+- **Faucet PoW pk910 dicoba via API 8 Des: MENOLAK — `INVALID_CAPTCHA: captcha token missing`.**
+  Faucet ini hidup (saldo ~9,26 ETH) tapi butuh captcha browser — tidak bisa via curl.
+- Faucet lain (Coinbase / Alchemy / QuickNode / Google Cloud) semuanya butuh
+  login browser + captcha/akun.
+- **BUTUH BROWSER (parent/Boy):** buka salah satu faucet di atas, minta Sepolia ETH ke
+  `0x38320A9F78f369aa310fD994A54f99aA17d23bAb`. Butuh ±0,05 ETH untuk deploy + keeper seminggu.
 
 ## Kontrak
 
