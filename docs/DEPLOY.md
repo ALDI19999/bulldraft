@@ -66,6 +66,11 @@
   dipakai app terverifikasi on-chain. **Render penuh di browser belum
   terverifikasi dari VM ini** (browser headless terblokir proxy egress) —
   parent cek sekali via browser live sebelum rekam Loom.
+- **Leaderboard week picker (8 Des 2026, commit berikut):** leaderboard kini
+  memuat minggu berjalan + minggu target draft, dan otomatis menampilkan
+  minggu target (2972, 1 squad) bila minggu berjalan (2971) kosong — juri
+  tidak lagi melihat board kosong. Picker manual di atas daftar; pilihan
+  manual dipertahankan saat reload. Tidak ada perubahan kontrak/keeper.
 - Repo: https://github.com/aldyferdiansyah3-lang/bulldraft
 
 ## Cara deploy (ulang)

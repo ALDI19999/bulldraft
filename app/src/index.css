@@ -32,4 +32,7 @@ button.btn-picked { background: #0a7d4f; }
 .board li.me { background: #12283a; }
 .rank { width: 32px; color: #9aa7b4; }
 .addr { flex: 1; font-family: ui-monospace, monospace; }
+.week-picker { display: flex; gap: 8px; flex-wrap: wrap; margin: 4px 0 12px; }
+button.chip { background: #16202a; color: #9aa7b4; border: 1px solid #2a3644; padding: 6px 10px; font-size: 0.85rem; }
+button.chip-on { background: #12283a; color: #e8edf2; border-color: #0052ff; }
 .steps li { margin-bottom: 6px; }

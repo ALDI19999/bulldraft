@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ABI,
   CONTRACT_ADDRESS,
@@ -30,6 +30,12 @@ export default function App() {
   const [lockTs, setLockTs] = useState<number | null>(null);
   const [prices, setPrices] = useState<Prices | null>(null);
   const [board, setBoard] = useState<{ user: string; score: bigint }[]>([]);
+  const [targetBoard, setTargetBoard] = useState<{ user: string; score: bigint }[]>([]);
+  // Week shown in the leaderboard card. null = auto: current week, unless it is
+  // empty while the draft-target week already has squads — then show that week
+  // so a judge landing on the app sees the participants instead of an empty board.
+  const [viewWeek, setViewWeek] = useState<number | null>(null);
+  const pickedWeekRef = useRef<number | null>(null);
   const [account, setAccount] = useState<string | null>(null);
   const [selected, setSelected] = useState<number[]>([]);
   const [myScore, setMyScore] = useState<bigint | null>(null);
@@ -59,6 +65,10 @@ export default function App() {
       setPrices({ closes, prev, settled });
       const [users, scores] = await read<[string[], bigint[]]>("leaderboard", [w, 10]);
       setBoard(users.map((u, i) => ({ user: u, score: scores[i] })));
+      const [tUsers, tScores] = await read<[string[], bigint[]]>("leaderboard", [tw, 10]);
+      setTargetBoard(tUsers.map((u, i) => ({ user: u, score: tScores[i] })));
+      // Auto-pick the week to display; a manual picker choice (ref) always wins.
+      setViewWeek(pickedWeekRef.current ?? (users.length === 0 && tUsers.length > 0 ? tw : w));
       if (account) {
         const [picks, has, score] = await read<[number[], boolean, bigint, boolean]>("getSquad", [account, tw]);
         setMyPicks(has ? picks.map(Number) : null);
@@ -91,6 +101,14 @@ export default function App() {
   const toggle = (i: number) => {
     setSelected((s) => (s.includes(i) ? s.filter((x) => x !== i) : s.length < 5 ? [...s, i] : s));
   };
+
+  const pickWeek = (wk: number) => {
+    pickedWeekRef.current = wk;
+    setViewWeek(wk);
+  };
+
+  // Board actually displayed: the picked week's board (defaults to current week).
+  const shownBoard = viewWeek === targetWeek ? targetBoard : board;
 
   const draft = async () => {
     if (!account || selected.length !== 5) return;
@@ -225,12 +243,28 @@ export default function App() {
         </section>
 
         <section className="card">
-          <h2>Leaderboard — week #{week ?? "—"}</h2>
-          {board.length === 0 ? (
-            <p className="muted">No squads yet this week. Be the first.</p>
+          <h2>Leaderboard — week #{viewWeek ?? week ?? "—"}</h2>
+          {targetWeek !== null && week !== null && targetWeek !== week && (
+            <div className="week-picker">
+              <button
+                className={viewWeek === week ? "chip chip-on" : "chip"}
+                onClick={() => pickWeek(week)}
+              >
+                Week #{week} · {board.length} {board.length === 1 ? "squad" : "squads"}
+              </button>
+              <button
+                className={viewWeek === targetWeek ? "chip chip-on" : "chip"}
+                onClick={() => pickWeek(targetWeek)}
+              >
+                Week #{targetWeek} · drafting · {targetBoard.length} {targetBoard.length === 1 ? "squad" : "squads"}
+              </button>
+            </div>
+          )}
+          {shownBoard.length === 0 ? (
+            <p className="muted">No squads yet in week #{viewWeek ?? week ?? "—"}. Be the first.</p>
           ) : (
             <ol className="board">
-              {board.map((row, i) => (
+              {shownBoard.map((row, i) => (
                 <li key={row.user} className={row.user.toLowerCase() === account?.toLowerCase() ? "me" : ""}>
                   <span className="rank">#{i + 1}</span>
                   <span className="addr">{shortAddr(row.user)}</span>
