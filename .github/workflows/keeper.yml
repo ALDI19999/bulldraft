@@ -1,0 +1,51 @@
+name: bulldraft-keeper
+on:
+  schedule:
+    # Every day 21:05 UTC (after US market close at 21:00 UTC).
+    # The script itself decides market-open settle vs weekend carry.
+    - cron: "5 21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  settle:
+    runs-on: ubuntu-latest
+    env:
+      RPC_URL: ${{ secrets.RPC_URL || 'https://sepolia.base.org' }}
+      CONTRACT_ADDRESS: ${{ secrets.CONTRACT_ADDRESS }}
+      KEEPER_KEY: ${{ secrets.KEEPER_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - uses: foundry-rs/foundry-toolchain@v1
+
+      - name: Fetch prices + write snapshot
+        run: node scripts/keeper/fetch-prices.mjs
+
+      - name: Commit snapshot
+        run: |
+          git config user.name "bulldraft-keeper"
+          git config user.email "keeper@bulldraft.local"
+          git add data/prices/
+          git diff --cached --quiet || git commit -m "keeper: prices $(date -u +%F)"
+          git push
+
+      - name: Settle onchain (market days only)
+        run: |
+          DATE=$(date -u +%F)
+          MARKET_OPEN=$(node -e "const s=require('./data/prices/$DATE.json');console.log(s.marketOpen)")
+          if [ "$MARKET_OPEN" != "true" ]; then
+            echo "Weekend carry — no onchain settle."
+            exit 0
+          fi
+          WEEK_ID=$(node -e "const s=require('./data/prices/$DATE.settle.json');console.log(s.weekId)")
+          CLOSES=$(node -e "const s=require('./data/prices/$DATE.settle.json');console.log('['+s.closes.join(',')+']')")
+          PREV=$(node -e "const s=require('./data/prices/$DATE.settle.json');console.log('['+s.prevCloses.join(',')+']')")
+          cast send "$CONTRACT_ADDRESS" \
+            "settleWeek(uint16,int256[10],int256[10])" \
+            "$WEEK_ID" "$CLOSES" "$PREV" \
+            --rpc-url "$RPC_URL" --private-key "$KEEPER_KEY"

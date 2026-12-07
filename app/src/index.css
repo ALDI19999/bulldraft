@@ -1,0 +1,35 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, 'Segoe UI', Roboto, sans-serif; background: #0b0f14; color: #e8edf2; }
+a { color: #6cb6ff; }
+.page { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+h1 { margin: 0; font-size: 2rem; }
+h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.sub { color: #9aa7b4; margin: 4px 0 0; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; }
+.badge { background: #16202a; border: 1px solid #2a3644; padding: 6px 10px; border-radius: 999px; font-size: 0.85rem; }
+.card { background: #111820; border: 1px solid #22303d; border-radius: 12px; padding: 18px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+.muted { color: #9aa7b4; }
+.small { font-size: 0.85rem; }
+.notice { background: #2a2110; border: 1px solid #6b5518; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; }
+.error { background: #3a1414; border: 1px solid #7a2b2b; padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; word-break: break-word; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid #22303d; font-size: 0.95rem; }
+th { color: #9aa7b4; font-weight: 600; }
+tr.picked td { background: #12283a; }
+.up { color: #3fce8f; font-weight: 600; }
+.down { color: #ff6b6b; font-weight: 600; }
+button { background: #0052ff; color: #fff; border: none; border-radius: 8px; padding: 9px 14px; font-size: 0.9rem; cursor: pointer; }
+button:disabled { background: #2a3644; color: #7d8b99; cursor: not-allowed; }
+button.btn-picked { background: #0a7d4f; }
+.actions { display: flex; gap: 12px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+.picks { font-size: 1.1rem; font-weight: 600; }
+.score { font-size: 1.05rem; }
+.board { list-style: none; margin: 0; padding: 0; }
+.board li { display: flex; gap: 12px; padding: 9px 4px; border-bottom: 1px solid #22303d; }
+.board li.me { background: #12283a; }
+.rank { width: 32px; color: #9aa7b4; }
+.addr { flex: 1; font-family: ui-monospace, monospace; }
+.steps li { margin-bottom: 6px; }
