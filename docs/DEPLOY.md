@@ -20,10 +20,11 @@
 
 ## Kontrak
 
-- Alamat kontrak: (isi sesudah deploy)
-- TX deploy: (isi sesudah deploy)
-- Basescan Sepolia: https://sepolia.basescan.org/address/<alamat>
+- Alamat kontrak: **`0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483`**
+- TX deploy: `0x80be490c5b34385ef17fc3a6f62e886703a97ca229fee614a233878aca70dceb` (status 1, 8 Des 2026 ~03:57 WIB / 7 Des 20:57 UTC; biaya ~0,000046 ETH; owner = keeper = `0x38320A9F78f369aa310fD994A54f99aA17d23bAb`)
+- Basescan Sepolia: https://sepolia.basescan.org/address/0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483
 - Keeper: alamat yang sama dengan deployer (bisa diubah via `setKeeper`).
+- **Dideploy 8 Des 2026 oleh run pantau-juara** sesudah faucet terisi 0,0025 ETH (blocker R4 selesai). GitHub Secrets `CONTRACT_ADDRESS` + `KEEPER_KEY` sudah di-set; keeper cron 21:05 UTC siap jalan. Verifikasi source di Basescan masih TODO (butuh API key).
 
 ## App
 

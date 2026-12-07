@@ -192,8 +192,7 @@ contract BullDraft {
             uint8[SQUAD_SIZE] storage picks = _squads[weekId][player];
             for (uint8 i = 0; i < SQUAD_SIZE; i++) {
                 uint8 t = picks[i];
-                int256 retBps = ((_closes[weekId][t] - _prevCloses[weekId][t]) * 10000)
-                    / _prevCloses[weekId][t];
+                int256 retBps = ((_closes[weekId][t] - _prevCloses[weekId][t]) * 10000) / _prevCloses[weekId][t];
                 totalBps += retBps;
             }
             _scores[weekId][player] = totalBps / int256(uint256(SQUAD_SIZE));
@@ -216,15 +215,19 @@ contract BullDraft {
     function getPortfolio(address player, uint16 weekId)
         external
         view
-        returns (bytes32[SQUAD_SIZE] memory symbols, int256[SQUAD_SIZE] memory returnsBps, int256 scoreBps, bool isScored)
+        returns (
+            bytes32[SQUAD_SIZE] memory symbols,
+            int256[SQUAD_SIZE] memory returnsBps,
+            int256 scoreBps,
+            bool isScored
+        )
     {
         uint8[SQUAD_SIZE] storage picks = _squads[weekId][player];
         for (uint8 i = 0; i < SQUAD_SIZE; i++) {
             uint8 t = picks[i];
             symbols[i] = tickers[t];
             if (settled[weekId]) {
-                returnsBps[i] = ((_closes[weekId][t] - _prevCloses[weekId][t]) * 10000)
-                    / _prevCloses[weekId][t];
+                returnsBps[i] = ((_closes[weekId][t] - _prevCloses[weekId][t]) * 10000) / _prevCloses[weekId][t];
             }
         }
         return (symbols, returnsBps, _scores[weekId][player], scored[weekId][player]);

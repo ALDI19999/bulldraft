@@ -75,8 +75,7 @@ contract BullDraftTest is Test {
         vm.warp(MON_DEC7_00_00);
         vm.prank(alice);
         draft.draftSquad([uint8(0), 1, 2, 3, 4]);
-        (uint8[5] memory picks, bool has, int256 score, bool isScored) =
-            draft.getSquad(alice, 2971);
+        (uint8[5] memory picks, bool has, int256 score, bool isScored) = draft.getSquad(alice, 2971);
         assertTrue(has);
         assertEq(picks[0], 0);
         assertEq(picks[4], 4);
