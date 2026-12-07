@@ -8,27 +8,57 @@
   **TIDAK PERNAH ditampilkan di laporan/chat/commit.**
 - Jaringan: Base Sepolia (chain id 84532), RPC `https://sepolia.base.org`.
 
-## Status faucet
+## Status faucet (selesai 8 Des 2026)
 
-- Saldo awal: 0 ETH (dicek 8 Des 2026, Base Sepolia chain 84532).
-- **Faucet PoW pk910 dicoba via API 8 Des: MENOLAK — `INVALID_CAPTCHA: captcha token missing`.**
-  Faucet ini hidup (saldo ~9,26 ETH) tapi butuh captcha browser — tidak bisa via curl.
-- Faucet lain (Coinbase / Alchemy / QuickNode / Google Cloud) semuanya butuh
-  login browser + captcha/akun.
-- **BUTUH BROWSER (parent/Boy):** buka salah satu faucet di atas, minta Sepolia ETH ke
-  `0x38320A9F78f369aa310fD994A54f99aA17d23bAb`. Butuh ±0,05 ETH untuk deploy + keeper seminggu.
+- Google Cloud Sepolia faucet mengirim **0,05 ETH ke Ethereum Sepolia** (bukan Base
+  Sepolia) — TX `0x217f6d37f56ec29932a4727fdf63126b8effb5ef5c985ab1d493438eee227d4c`.
+- Dijembatani ke Base Sepolia via L1StandardBridge resmi
+  (`0xfd0Bf71F60660E2f608ed56e1659C450eB113120`): 0,01 ETH dulu (test, TX
+  `0x04eb194b0f970fb81cbcc634903e0d219252010f0640940714ed3542d4d38ea2`) lalu
+  0,039 ETH (TX `0xda8181f2c50856fa15d73bb7f8eaedfca0eb186dcd5cfd95a0ac4c916dc22634`).
+- **Saldo akhir Base Sepolia: 0,04898 ETH** (cukup untuk deploy + keeper seminggu).
+  Faucet PoW pk910 menolak via API (`INVALID_CAPTCHA`) — tidak dipakai.
 
 ## Kontrak
 
 - Alamat kontrak: **`0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483`**
-- TX deploy: `0x80be490c5b34385ef17fc3a6f62e886703a97ca229fee614a233878aca70dceb` (status 1, 8 Des 2026 ~03:57 WIB / 7 Des 20:57 UTC; biaya ~0,000046 ETH; owner = keeper = `0x38320A9F78f369aa310fD994A54f99aA17d23bAb`)
+- TX deploy: `0x80be490c5b34385ef17fc3a6f62e886703a97ca229fee614a233878aca70dceb` (status 1, 8 Des 2026 ~03:57 WIB / 7 Des 20:57 UTC; gas 3.200.446 × 0,006 gwei ≈ 0,0000192 ETH; owner = keeper = `0x38320A9F78f369aa310fD994A54f99aA17d23bAb`)
 - Basescan Sepolia: https://sepolia.basescan.org/address/0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483
 - Keeper: alamat yang sama dengan deployer (bisa diubah via `setKeeper`).
-- **Dideploy 8 Des 2026 oleh run pantau-juara** sesudah faucet terisi 0,0025 ETH (blocker R4 selesai). GitHub Secrets `CONTRACT_ADDRESS` + `KEEPER_KEY` sudah di-set; keeper cron 21:05 UTC siap jalan. Verifikasi source di Basescan masih TODO (butuh API key).
+- **Deploy dijalankan dari workspace ini via forge script** (artefak
+  `broadcast/Deploy.s.sol/84532/run-1796677004664.json`) begitu bridge 0,01 ETH
+  mendarat. Bytecode on-chain **cocok persis** dengan build lokal (commit 9cdb6df).
+  Views terverifikasi live: `draftTargetWeek`=2972, `currentWeek`=2971,
+  `getSquad`/`getPortfolio`/`leaderboard`/`getPrices` semua callable.
+- **Keeper manual pertama (8 Des 2026 04:07 WIB / 7 Des 21:07 UTC):** harga Senin
+  7 Des diambil live (Yahoo; Stooq 403 untuk NVDA, fallback jalan) →
+  `settleWeek(2971, ...)` TX `0x1acefd755d1ec3909fde6888553d3a2d46e1749fec85980a2bdbab9cdfa3cd87`
+  (status 1). `getPrices(2971)` on-chain = closes [13087, 34946, 36812, 28775,
+  65060, 45857, 25526, 42869, 5898, 17756] sen, `settled`=true.
+- **Test squad (week 2972):** `draftSquad([0,1,2,3,4])` = NVDA/AAPL/TSLA/GOOGL/META,
+  TX `0xa2a4c5c69c3a3c8a89df776a273c8eddbbf30ef4e25ea6882514b4267aecdb20`
+  (status 1). `leaderboard(2972, 10)` = [deployer, 0]. Snapshot harga
+  `data/prices/2026-12-07.json` + `.settle.json` ter-commit di repo.
+- GitHub Secrets `CONTRACT_ADDRESS` + `KEEPER_KEY` sudah di-set (8 Des 2026
+  21:08 UTC); keeper cron 21:05 UTC siap jalan mulai 8 Des 21:05 UTC.
+  Verifikasi source di Basescan masih TODO (butuh API key Etherscan/Basescan).
 
 ## App
 
-- URL live: (isi sesudah deploy Netlify)
+- URL live: **https://bulldraft.netlify.app** (Netlify, site ID
+  `45303b41-3d01-4bef-88d0-1bf420de1ff2`, tim mas-aldie)
+- `VITE_CONTRACT_ADDRESS` = `0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483`
+  (ter-embed di bundle live `index-Bf2RiaWZ.js` — terverifikasi via curl).
+- Deploy 8 Des 2026 ~04:0x WIB: build lokal + `netlify deploy --prod --dir app/dist
+  --no-build`. **Catatan:** deploy pertama tanpa `--no-build` men-trigger build
+  Netlify tanpa env var sehingga bundle live berisi alamat nol — selalu pakai
+  `--no-build` sesudah build lokal, atau set env var di situs via API.
+- **SSO login tim dimatikan** (`sso_login=false` via API) — situs sempat 401;
+  sekarang publik (200).
+- Smoke: home 200, bundle JS ter-load + parse OK, semua view kontrak yang
+  dipakai app terverifikasi on-chain. **Render penuh di browser belum
+  terverifikasi dari VM ini** (browser headless terblokir proxy egress) —
+  parent cek sekali via browser live sebelum rekam Loom.
 - Repo: https://github.com/aldyferdiansyah3-lang/bulldraft
 
 ## Cara deploy (ulang)

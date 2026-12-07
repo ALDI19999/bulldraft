@@ -6,10 +6,10 @@
 
 ## Checklist submit (urut)
 
-- [ ] Kontrak ter-deploy di Base Sepolia (butuh faucet — lihat docs/DEPLOY.md)
-- [ ] Alamat kontrak terverifikasi di Basescan Sepolia (source verified)
-- [ ] App live di Netlify + `VITE_CONTRACT_ADDRESS` di-set + smoke test (draft + leaderboard)
-- [ ] Keeper GitHub Actions aktif + secrets terpasang (`CONTRACT_ADDRESS`, `KEEPER_KEY`)
+- [x] Kontrak ter-deploy di Base Sepolia (8 Des 2026, `0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483`)
+- [ ] Alamat kontrak terverifikasi di Basescan Sepolia (source verified) — TODO, butuh API key
+- [x] App live di Netlify + `VITE_CONTRACT_ADDRESS` di-set + smoke test (draft + leaderboard) — https://bulldraft.netlify.app (render browser penuh: parent cek sekali)
+- [x] Keeper GitHub Actions aktif + secrets terpasang (`CONTRACT_ADDRESS`, `KEEPER_KEY`) — settle manual pertama 7 Des 21:07 UTC sukses; cron 21:05 UTC berikutnya 8 Des 21:05 UTC
 - [ ] Video Loom direkam (naskah di bawah, ≤3 menit) — tangan Boy
 - [ ] Video di-post di X tag `@buildonbase` — tangan Boy
 - [ ] Submission form diisi (link post X + track + info lain) — parent
@@ -22,8 +22,11 @@ Belum terverifikasi apakah itu form submit atau form registrasi saja.
 
 ## Link (isi sesudah deploy)
 
-- App live: (isi)
-- Kontrak Base Sepolia: (isi) — Basescan: https://sepolia.basescan.org/address/(isi)
+- App live: https://bulldraft.netlify.app
+- Kontrak Base Sepolia: `0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483` — Basescan: https://sepolia.basescan.org/address/0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483
+- TX deploy: https://sepolia.basescan.org/tx/0x80be490c5b34385ef17fc3a6f62e886703a97ca229fee614a233878aca70dceb
+- TX settle pertama (week 2971): https://sepolia.basescan.org/tx/0x1acefd755d1ec3909fde6888553d3a2d46e1749fec85980a2bdbab9cdfa3cd87
+- TX test draft (week 2972): https://sepolia.basescan.org/tx/0xa2a4c5c69c3a3c8a89df776a273c8eddbbf30ef4e25ea6882514b4267aecdb20
 - Repo: https://github.com/aldyferdiansyah3-lang/bulldraft
 - Video Loom: (isi)
 - Post X: (isi)
