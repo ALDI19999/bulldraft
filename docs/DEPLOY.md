@@ -71,6 +71,16 @@
   minggu target (2972, 1 squad) bila minggu berjalan (2971) kosong — juri
   tidak lagi melihat board kosong. Picker manual di atas daftar; pilihan
   manual dipertahankan saat reload. Tidak ada perubahan kontrak/keeper.
+- **PERBAIKAN DRAFT-LOCK (8 Des 2026, commit `0cccccd` — CELAH KRITIS):**
+  `locked`/`lockTs` di app dibaca untuk `currentWeek` (2971, terkunci sejak
+  Sen 7 Des 13:30 UTC) padahal `draftSquad()` menarget `draftTargetWeek`
+  (2972, terbuka s/d Sen 14 Des 13:30 UTC). Akibat: tombol Pick + "Draft my
+  squad" MATI TOTAL selama jendela submit 8–12 Des — juri DAN Boy tidak bisa
+  draft via UI sama sekali (kontrak sendiri menerima draft — `isLocked(2972)`
+  = false, terverifikasi on-chain). Fix: baca `isLocked`/`lockTimeForWeek`
+  untuk minggu target; countdown tampil dalam hari bila >24 jam. Build hijau,
+  Forge 18/18, CI hijau. **REDEPLOY BELUM JALAN (butuh PAT parent) — live
+  masih bundle lama; verifikasi tombol Pick aktif sesudah redeploy.**
 - Repo: https://github.com/aldyferdiansyah3-lang/bulldraft
 
 ## Cara deploy (ulang)
