@@ -55,8 +55,12 @@ export default function App() {
     try {
       const w = await read<number>("currentWeek");
       const tw = await read<number>("draftTargetWeek");
-      const isL = await read<boolean>("isLocked", [w]);
-      const lt = await read<bigint>("lockTimeForWeek", [w]);
+      // FIX (H-2, 8 Des): the draft targets week `tw`, NOT the current week.
+      // Reading isLocked/lockTimeForWeek for `w` kept Pick + Draft disabled
+      // for the whole week after the current week's Monday lock, even though
+      // draftSquad() for the target week is open onchain until Mon 13:30 UTC.
+      const isL = await read<boolean>("isLocked", [tw]);
+      const lt = await read<bigint>("lockTimeForWeek", [tw]);
       setWeek(w);
       setTargetWeek(tw);
       setLocked(isL);
@@ -137,9 +141,10 @@ export default function App() {
     if (!lockTs) return "—";
     const ms = lockTs - now;
     if (ms <= 0) return "locked — drafting targets next week";
-    const h = Math.floor(ms / 3_600_000);
+    const d = Math.floor(ms / 86_400_000);
+    const h = Math.floor((ms % 86_400_000) / 3_600_000);
     const m = Math.floor((ms % 3_600_000) / 60_000);
-    return `${h}h ${m}m to lock`;
+    return d > 0 ? `${d}d ${h}h ${m}m to lock` : `${h}h ${m}m to lock`;
   }, [lockTs, now]);
 
   const change = (i: number) => {
