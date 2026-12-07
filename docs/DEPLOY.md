@@ -41,6 +41,13 @@
   `data/prices/2026-12-07.json` + `.settle.json` ter-commit di repo.
 - GitHub Secrets `CONTRACT_ADDRESS` + `KEEPER_KEY` sudah di-set (8 Des 2026
   21:08 UTC); keeper cron 21:05 UTC siap jalan mulai 8 Des 21:05 UTC.
+  **Perbaikan keeper 8 Des 04:1x WIB:** `settleWeek` revert bila minggu sudah
+  di-settle — padahal game berjanji settle SETIAP hari kerja. Workflow kini
+  memanggil `unsealWeek` dulu bila `settled==true`, lalu `settleWeek` lagi.
+  Jalur re-settle harian sudah dibuktikan live: unseal TX
+  `0xf44e11507d595dbdfc24cbd801995ae4c51f1bf9f198e1117e79fa04d03af523` +
+  re-settle TX `0x5307eb5c908e57c6d6c1387c289e3035746c2f1c6def2a5f61ede6b4e9434ef1`
+  (keduanya status 1; harga week 2971 tetap sama).
   Verifikasi source di Basescan masih TODO (butuh API key Etherscan/Basescan).
 
 ## App

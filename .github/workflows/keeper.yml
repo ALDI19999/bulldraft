@@ -45,6 +45,15 @@ jobs:
           WEEK_ID=$(node -e "const s=require('./data/prices/$DATE.settle.json');console.log(s.weekId)")
           CLOSES=$(node -e "const s=require('./data/prices/$DATE.settle.json');console.log('['+s.closes.join(',')+']')")
           PREV=$(node -e "const s=require('./data/prices/$DATE.settle.json');console.log('['+s.prevCloses.join(',')+']')")
+          # settleWeek reverts if the week is already settled. The game settles
+          # EVERY weekday (leaderboard moves daily), so unseal first when the
+          # week was already settled by an earlier day's run (owner escape hatch).
+          ALREADY=$(cast call "$CONTRACT_ADDRESS" "settled(uint16)(bool)" "$WEEK_ID" --rpc-url "$RPC_URL")
+          if [ "$ALREADY" = "true" ]; then
+            echo "Week $WEEK_ID already settled — unsealing for daily re-settle."
+            cast send "$CONTRACT_ADDRESS" "unsealWeek(uint16)" "$WEEK_ID" \
+              --rpc-url "$RPC_URL" --private-key "$KEEPER_KEY"
+          fi
           cast send "$CONTRACT_ADDRESS" \
             "settleWeek(uint16,int256[10],int256[10])" \
             "$WEEK_ID" "$CLOSES" "$PREV" \
