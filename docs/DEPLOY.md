@@ -96,3 +96,27 @@ forge script script/Deploy.s.sol --rpc-url base-sepolia \
 Catatan: `--account bulldraft-deployer` memakai keystore Foundry lokal.
 Bila keystore belum dibuat: `cast wallet import bulldraft-deployer --private-key <dari .secrets>`
 lalu hapus jejak key dari history shell.
+
+## Settle manual 8 Des 2026 (close) + redeploy tertahan kredit
+
+- **Settle manual jalan 9 Des 2026 04:13 WIB / 8 Des 21:13 UTC** (GitHub Actions
+  mati, akun utama tersuspend): closes 8 Des Yahoo semua ticker
+  [12986, 35405, 36470, 28455, 66062, 47688, 25943, 41896, 5946, 18442] sen,
+  prev Friday 4 Des cocok snapshot 7 Des. Week 2971 sudah settled → `unsealWeek`
+  TX `0xdda7ab4e7a15a8ffc1ca982b389e883f42f35507e5e762aa853556ee4219849c` lalu
+  `settleWeek` TX `0x7b0a128890e849fdd2e748711cb76aa1e2e977cc0b26e16dfb57bbee4a767158`
+  (keduanya status 1). Verifikasi RPC: `settled(2971)=true`,
+  `settledAt=1796764389` (8 Des 21:13:09 UTC), `getPrices(2971)` cocok snapshot
+  `data/prices/2026-12-08.*`; leaderboard 2971 kosong, 2972 = [deployer, 0].
+- **Perbaikan keeper:** satu kegagalan socket memasukkan sumber ke deadSources
+  dan membuang cache yang sudah berhasil → semua harga carried basi. Kini cache
+  tetap dipakai + retry 3x per sumber sebelum dinyatakan mati.
+- **Redeploy Netlify TERTAHAN (bukan gagal bundle):** PAT segar dibuat
+  (`bulldraft-deploy-2026-12-09`, kedaluwarsa 16 Des 2026), `netlify deploy
+  --prod --dir app/dist --no-build` ditolak **403 "Account credit usage exceeded
+  - new deploys are blocked until credits are added"** (tim mas-aldie Free).
+  Live https://bulldraft.netlify.app tetap 200 bundle lama `index-qc0A2ng6.js`
+  (footer masih `aldyferdiansyah3-lang/bulldraft`); dist lokal
+  `index-DR2s6Kat.js` sudah berisi `ALDI19999/bulldraft` dan siap deploy begitu
+  kredit kembali / tim di-upgrade (butuh keputusan+modal Boy, tidak dikeluarkan
+  otomatis).

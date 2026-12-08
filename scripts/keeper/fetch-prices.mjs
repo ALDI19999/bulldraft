@@ -146,10 +146,25 @@ async function resolveClose(symbol, target) {
     ["nasdaq", fetchNasdaqHistory],
   ];
   const attempts = sources.map(async ([name, fn]) => {
-    if (deadSources.has(name)) return null;
     const key = `${name}:${symbol}`;
+    // A cached history stays usable even if a later symbol's fetch failed:
+    // one flaky socket must not discard data already fetched this run.
+    if (deadSources.has(name) && !historyCache.has(key)) return null;
     try {
-      if (!historyCache.has(key)) historyCache.set(key, await fn(symbol));
+      if (!historyCache.has(key)) {
+        // Retry transient socket failures before declaring a source dead.
+        let lastErr;
+        for (let attempt = 0; attempt < 3; attempt++) {
+          try {
+            historyCache.set(key, await fn(symbol));
+            lastErr = null;
+            break;
+          } catch (e) {
+            lastErr = e;
+          }
+        }
+        if (lastErr) throw lastErr;
+      }
       const picked = pickFromHistory(historyCache.get(key), target);
       if (picked) return { symbol, close: picked.close, source: name, asOf: picked.asOf };
       console.warn(`  ${symbol}: ${name} has no data <= ${target}`);
