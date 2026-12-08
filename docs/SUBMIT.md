@@ -27,7 +27,7 @@ Belum terverifikasi apakah itu form submit atau form registrasi saja.
 - TX deploy: https://sepolia.basescan.org/tx/0x80be490c5b34385ef17fc3a6f62e886703a97ca229fee614a233878aca70dceb
 - TX settle pertama (week 2971): https://sepolia.basescan.org/tx/0x1acefd755d1ec3909fde6888553d3a2d46e1749fec85980a2bdbab9cdfa3cd87
 - TX test draft (week 2972): https://sepolia.basescan.org/tx/0xa2a4c5c69c3a3c8a89df776a273c8eddbbf30ef4e25ea6882514b4267aecdb20
-- Repo: https://github.com/aldyferdiansyah3-lang/bulldraft
+- Repo: https://github.com/ALDI19999/bulldraft
 - Video Loom: (isi)
 - Post X: (isi)
 
@@ -71,7 +71,7 @@ custom portfolios as market infrastructure."
 > Built for @buildonbase Stocks Maxxing Season (Programmable Stock Markets).
 >
 > Try it: [APP URL]
-> Repo: https://github.com/aldyferdiansyah3-lang/bulldraft
+> Repo: https://github.com/ALDI19999/bulldraft
 
 Lampirkan video Loom di post yang sama. Jaga post tetap terbit sampai pemenang diumumkan.
 

@@ -81,7 +81,7 @@
   untuk minggu target; countdown tampil dalam hari bila >24 jam. Build hijau,
   Forge 18/18, CI hijau. **REDEPLOY BELUM JALAN (butuh PAT parent) — live
   masih bundle lama; verifikasi tombol Pick aktif sesudah redeploy.**
-- Repo: https://github.com/aldyferdiansyah3-lang/bulldraft
+- Repo: https://github.com/ALDI19999/bulldraft
 
 ## Cara deploy (ulang)
 

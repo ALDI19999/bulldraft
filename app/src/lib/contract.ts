@@ -7,7 +7,7 @@ export const CONTRACT_ADDRESS = (import.meta.env.VITE_CONTRACT_ADDRESS ??
 
 export const TICKERS = ["NVDA", "AAPL", "TSLA", "GOOGL", "META", "MSFT", "AMZN", "AMD", "NFLX", "PLTR"];
 export const RPC_URL = "https://sepolia.base.org";
-export const REPO_URL = "https://github.com/aldyferdiansyah3-lang/bulldraft";
+export const REPO_URL = "https://github.com/ALDI19999/bulldraft";
 
 export const ABI = [
   { name: "tickers", type: "function", stateMutability: "view", inputs: [{ type: "uint8" }], outputs: [{ type: "bytes32" }] },
