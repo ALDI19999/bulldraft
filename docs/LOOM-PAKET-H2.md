@@ -2,15 +2,16 @@
 
 **Status paket: SIAP.** Semua shot di bawah sudah diverifikasi bekerja live
 (kecuali yang ditandai — lihat catatan). Rekaman adalah tangan Boy.
-**PENTING: shot draft (Shot 2) baru bisa jalan SESUDAH redeploy perbaikan
-draft-lock (commit `0cccccd`) ter-deploy live + terverifikasi — lihat
-"Pre-flight" di bawah. Jangan rekam Shot 2 sebelum itu.**
+**Produksi resmi kini Vercel (10 Des 2026): https://bulldraft.vercel.app —
+footer repo `ALDI19999/bulldraft`, perbaikan draft-lock sudah termasuk.
+Jangan rekam dari URL Netlify lama.**
 
 ## Pre-flight (cek sebelum tekan Record)
 
-1. **Redeploy sudah live?** Buka https://bulldraft.vercel.app — bundle harus
-   `index-BMY9YhvF.js` (bukan `index-DdHwioTy.js`). Perintah redeploy (parent):
-   `NETLIFY_AUTH_TOKEN=<PAT bulldraft-deploy> npx -y netlify-cli@27.23.1 deploy --prod --dir app/dist --no-build`
+1. **Produksi Vercel live?** Buka https://bulldraft.vercel.app — judul tab
+   "BullDraft — Fantasy Stock Draft on Base", bundle `index-D2sJ_Z88.js`
+   (deployment `dpl_4RSRE3jjLxSgAPcMFiUu6sgBNMHs`, 10 Des 2026), footer menautkan
+   `github.com/ALDI19999/bulldraft`.
 2. **Tombol Pick aktif?** Tanpa wallet pun tombol Pick harus sudah tidak greyed-out
    permanen (dulu mati total karena bug lock — sudah diperbaiki; verifikasi visual
    1× sesudah redeploy).

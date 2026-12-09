@@ -134,3 +134,11 @@ lalu hapus jejak key dari history shell.
   env var tidak pernah menghasilkan app alamat-nol.
 - URL submit resmi kini https://bulldraft.vercel.app. Netlify lama jangan
   dipakai di post/form sampai redeploy terverifikasi footer ALDI19999.
+- **Audit 10 Des 2026 01:0x WIB:** judul tab live masih "app" — diperbaiki
+  (title + meta description + OG/Twitter di `app/index.html`), build lokal
+  hijau, deploy produksi Vercel baru `dpl_4RSRE3jjLxSgAPcMFiUu6sgBNMHs`
+  READY, alias https://bulldraft.vercel.app 200 dengan judul
+  "BullDraft — Fantasy Stock Draft on Base", bundle `index-D2sJ_Z88.js`
+  berisi `ALDI19999/bulldraft` + alamat kontrak, tanpa repo lama.
+  On-chain saat audit: currentWeek 2971 settled=true, draftTargetWeek 2972
+  isLocked=false.
