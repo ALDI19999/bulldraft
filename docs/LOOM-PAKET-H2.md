@@ -8,7 +8,7 @@ draft-lock (commit `0cccccd`) ter-deploy live + terverifikasi — lihat
 
 ## Pre-flight (cek sebelum tekan Record)
 
-1. **Redeploy sudah live?** Buka https://bulldraft.netlify.app — bundle harus
+1. **Redeploy sudah live?** Buka https://bulldraft.vercel.app — bundle harus
    `index-BMY9YhvF.js` (bukan `index-DdHwioTy.js`). Perintah redeploy (parent):
    `NETLIFY_AUTH_TOKEN=<PAT bulldraft-deploy> npx -y netlify-cli@27.23.1 deploy --prod --dir app/dist --no-build`
 2. **Tombol Pick aktif?** Tanpa wallet pun tombol Pick harus sudah tidak greyed-out
@@ -18,7 +18,7 @@ draft-lock (commit `0cccccd`) ter-deploy live + terverifikasi — lihat
    untuk gas draft (biaya receh, <0,000001 ETH — tapi tanpa saldo, tx gagal).
    Bila dompet Boy kosong: parent kirim 0,001 ETH dari wallet proyek ke alamat
    Boy (butuh alamatnya), ATAU ganti Shot 2 dengan varian tanpa tx (lihat bawah).
-4. **Tab siap dibuka:** (a) app, (b) repo `github.com/aldyferdiansyah3-lang/bulldraft/tree/main/data/prices`,
+4. **Tab siap dibuka:** (a) app, (b) repo `github.com/ALDI19999/bulldraft/tree/main/data/prices`,
    (c) Basescan alamat kontrak (cek dari browser Boy — dari VM tidak bisa di-fetch).
 
 ## Shot list final (satu take, bahasa Inggris)

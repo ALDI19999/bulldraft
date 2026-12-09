@@ -120,3 +120,17 @@ lalu hapus jejak key dari history shell.
   `index-DR2s6Kat.js` sudah berisi `ALDI19999/bulldraft` dan siap deploy begitu
   kredit kembali / tim di-upgrade (butuh keputusan+modal Boy, tidak dikeluarkan
   otomatis).
+
+## Produksi Vercel (10 Des 2026 — jalur aman milik Boy)
+
+- Netlify redeploy terblokir kredit (403) dan footer live tidak stabil/404;
+  produksi dipindah ke Vercel tim Boy `acme-1160` (akun
+  aldyferdiansyah3@gmail.com, Hobby, tanpa modal baru).
+- Project `bulldraft` (`prj_OjblxjMm4Fj4SMqJdFu1rKxuVfSH`), deployment
+  produksi `dpl_D8QDZsSM69txy6wuEJRFTgn9DZGE` READY, alias
+  https://bulldraft.vercel.app + https://bulldraft-acme-1160.vercel.app.
+- Source deploy dari `app/` lokal; `REPO_URL=https://github.com/ALDI19999/bulldraft`
+  dan fallback kontrak Base Sepolia kini hardcoded agar build host tanpa
+  env var tidak pernah menghasilkan app alamat-nol.
+- URL submit resmi kini https://bulldraft.vercel.app. Netlify lama jangan
+  dipakai di post/form sampai redeploy terverifikasi footer ALDI19999.

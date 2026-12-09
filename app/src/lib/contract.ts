@@ -1,9 +1,10 @@
 import { createPublicClient, createWalletClient, custom, http } from "viem";
 import { baseSepolia } from "viem/chains";
 
-// Set after deploy (docs/DEPLOY.md). Zero address = contract not deployed yet.
+// Deployed Base Sepolia contract (docs/DEPLOY.md). Hardcoded fallback so a
+// host build without VITE_CONTRACT_ADDRESS can never ship a dead zero-address app.
 export const CONTRACT_ADDRESS = (import.meta.env.VITE_CONTRACT_ADDRESS ??
-  "0x0000000000000000000000000000000000000000") as `0x${string}`;
+  "0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483") as `0x${string}`;
 
 export const TICKERS = ["NVDA", "AAPL", "TSLA", "GOOGL", "META", "MSFT", "AMZN", "AMD", "NFLX", "PLTR"];
 export const RPC_URL = "https://sepolia.base.org";

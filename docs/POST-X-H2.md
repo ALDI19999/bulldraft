@@ -13,8 +13,8 @@ tag @buildonbase wajib). Jaga semua post tetap terbit sampai pemenang diumumkan.
 >
 > Built for @buildonbase Stocks Maxxing Season (Programmable Stock Markets).
 >
-> Try it: https://bulldraft.netlify.app
-> Repo: https://github.com/aldyferdiansyah3-lang/bulldraft
+> Try it: https://bulldraft.vercel.app
+> Repo: https://github.com/ALDI19999/bulldraft
 
 ## Post #2 — Bukti keeper jalan (sesudah run otomatis pertama 8 Des 21:05 UTC)
 
@@ -22,7 +22,7 @@ tag @buildonbase wajib). Jaga semua post tetap terbit sampai pemenang diumumkan.
 >
 > Real closes → settle onchain → snapshot ter-commit di repo. Setiap skor bisa diaudit siapa pun.
 >
-> Week #2971 settled, leaderboard live: https://bulldraft.netlify.app
+> Week #2971 settled, leaderboard live: https://bulldraft.vercel.app
 >
 > @buildonbase
 
@@ -32,7 +32,7 @@ tag @buildonbase wajib). Jaga semua post tetap terbit sampai pemenang diumumkan.
 >
 > Pick 5 stocks, $0 to play, leaderboard publik tanpa wallet. Draft minggu ini tutup Senin 13:30 UTC.
 >
-> https://bulldraft.netlify.app
+> https://bulldraft.vercel.app
 >
 > @buildonbase
 
