@@ -142,3 +142,23 @@ lalu hapus jejak key dari history shell.
   berisi `ALDI19999/bulldraft` + alamat kontrak, tanpa repo lama.
   On-chain saat audit: currentWeek 2971 settled=true, draftTargetWeek 2972
   isLocked=false.
+
+## Settle manual 9 Des 2026 (close) — 10 Des 07:58 WIB
+
+- Keeper cron tidak jalan (snapshot 9 Des hilang, on-chain masih closes 8 Des).
+  Harga 9 Des diambil live via `fetch-prices.mjs --date=2026-12-09`: Yahoo
+  semua ticker asOf 2026-12-09 (Stooq 403), prev Friday 4 Des cocok persis
+  snapshot sebelumnya, Nasdaq lag-1 mengonfirmasi closes 8 Des.
+- Closes (sen): [13282, 35227, 34902, 28254, 65117, 45789, 25755, 43785,
+  5994, 18841]; prev: [13881, 34587, 41065, 28539, 62570, 45000, 25452,
+  45114, 5798, 17792]. Snapshot `data/prices/2026-12-09.*`.
+- Week 2971 sudah settled → `unsealWeek` TX
+  `0x79932995c0b628706e942e07771cc8ddc0395e0570b5e3890dfd4fb6b9bc66b0`
+  (block 69712277, success) lalu `settleWeek` TX
+  `0x16a42504ea789af37dba132c56deb6a6303636886b07e9f9532432c80a504b70`
+  (block 69712281, success), ditandatangani kunci proyek keeper sah
+  `0x38320A9F78f369aa310fD994A54f99aA17d23bAb` (Base Sepolia, testnet).
+- Verifikasi RPC: `settled(2971)=true`, `settledAt=1796864325`
+  (10 Des 2026 00:58:45 UTC / 07:58:45 WIB), `getPrices(2971)` cocok
+  snapshot 9 Des persis; leaderboard 2971 kosong, 2972 = [deployer, 0];
+  saldo keeper 0,048973 ETH.
