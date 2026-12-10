@@ -67,6 +67,9 @@ It does not enable trading of any kind.
 
 ## Links
 
+- **Live app: https://bulldraft.vercel.app**
+- **Contract (Base Sepolia): [`0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483`](https://sepolia.basescan.org/address/0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483)**
+- Repo: https://github.com/ALDI19999/bulldraft
 - Competition: https://www.base.org/stocksmaxxing
 - Rules: https://www.base.org/stocksmaxxing/rules
 - Bedah (Indonesian, in-depth): [docs/BEDAH.md](docs/BEDAH.md)

@@ -52,8 +52,11 @@
 
 ## App
 
-- URL live: **https://bulldraft.netlify.app** (Netlify, site ID
-  `45303b41-3d01-4bef-88d0-1bf420de1ff2`, tim mas-aldie)
+- URL live/submit resmi: **https://bulldraft.vercel.app** (Vercel, lihat
+  bagian Produksi Vercel di bawah). Netlify lama
+  https://bulldraft.netlify.app (site ID
+  `45303b41-3d01-4bef-88d0-1bf420de1ff2`, tim mas-aldie) hanya historis —
+  jangan dipakai di post/form.
 - `VITE_CONTRACT_ADDRESS` = `0xdc20ca86EC95A47457Dfe5582c1aE5Cd3B0A4483`
   (ter-embed di bundle live `index-Bf2RiaWZ.js` — terverifikasi via curl).
 - Deploy 8 Des 2026 ~04:0x WIB: build lokal + `netlify deploy --prod --dir app/dist
