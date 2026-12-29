@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-29",
+  "prevFriday": "2026-12-25",
+  "marketOpen": true,
+  "weekId": 2974,
+  "prices": {
+    "NVDA": {
+      "close": 141.85000610351562,
+      "source": "yahoo",
+      "asOf": "2026-12-28"
+    },
+    "AAPL": {
+      "close": 343.760009765625,
+      "source": "yahoo",
+      "asOf": "2026-12-28"
+    },
+    "TSLA": {
+      "close": 385.8299865722656,
+      "source": "yahoo",
+      "asOf": "2026-12-28"
+    },
+    "GOOGL": {
+      "close": 290.1600036621094,
+      "source": "yahoo",
+      "asOf": "2026-12-28"
+    },
+    "META": {
+      "close": 729.1099853515625,
+      "source": "yahoo",
+      "asOf": "2026-12-28"
+    },
+    "MSFT": {
+      "close": 463.7300109863281,
+      "source": "yahoo",
+      "asOf": "2026-12-28"
+    },
+    "AMZN": {
+      "close": 274.0400085449219,
+      "source": "yahoo",
+      "asOf": "2026-12-28"
+    },
+    "AMD": {
+      "close": 484.1300048828125,
+      "source": "yahoo",
+      "asOf": "2026-12-28"
+    },
+    "NFLX": {
+      "close": 64.5999984741211,
+      "source": "yahoo",
+      "asOf": "2026-12-28"
+    },
+    "PLTR": {
+      "close": 206.82000732421875,
+      "source": "yahoo",
+      "asOf": "2026-12-28"
+    }
+  },
+  "prevCloses": {
+    "NVDA": 141.8300018310547,
+    "AAPL": 345.6700134277344,
+    "TSLA": 393.5199890136719,
+    "GOOGL": 292.9100036621094,
+    "META": 736.8900146484375,
+    "MSFT": 466.6300048828125,
+    "AMZN": 274.2099914550781,
+    "AMD": 481.1000061035156,
+    "NFLX": 65.58999633789062,
+    "PLTR": 208.16000366210938
+  },
+  "prevClosesMeta": {
+    "NVDA": {
+      "symbol": "NVDA",
+      "close": 141.8300018310547,
+      "source": "yahoo",
+      "asOf": "2026-12-24"
+    },
+    "AAPL": {
+      "symbol": "AAPL",
+      "close": 345.6700134277344,
+      "source": "yahoo",
+      "asOf": "2026-12-24"
+    },
+    "TSLA": {
+      "symbol": "TSLA",
+      "close": 393.5199890136719,
+      "source": "yahoo",
+      "asOf": "2026-12-24"
+    },
+    "GOOGL": {
+      "symbol": "GOOGL",
+      "close": 292.9100036621094,
+      "source": "yahoo",
+      "asOf": "2026-12-24"
+    },
+    "META": {
+      "symbol": "META",
+      "close": 736.8900146484375,
+      "source": "yahoo",
+      "asOf": "2026-12-24"
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "close": 466.6300048828125,
+      "source": "yahoo",
+      "asOf": "2026-12-24"
+    },
+    "AMZN": {
+      "symbol": "AMZN",
+      "close": 274.2099914550781,
+      "source": "yahoo",
+      "asOf": "2026-12-24"
+    },
+    "AMD": {
+      "symbol": "AMD",
+      "close": 481.1000061035156,
+      "source": "yahoo",
+      "asOf": "2026-12-24"
+    },
+    "NFLX": {
+      "symbol": "NFLX",
+      "close": 65.58999633789062,
+      "source": "yahoo",
+      "asOf": "2026-12-24"
+    },
+    "PLTR": {
+      "symbol": "PLTR",
+      "close": 208.16000366210938,
+      "source": "yahoo",
+      "asOf": "2026-12-24"
+    }
+  },
+  "note": "Daily settle snapshot. Sources per ticker; 'carried' means all live sources failed and the last known close was reused."
+}
