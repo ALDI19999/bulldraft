@@ -1,0 +1,133 @@
+{
+  "date": "2027-01-02",
+  "prevFriday": "2027-01-01",
+  "marketOpen": false,
+  "weekId": 2974,
+  "prices": {
+    "NVDA": {
+      "close": 134.85000610351562,
+      "source": "carried-weekend",
+      "asOf": "2026-12-31"
+    },
+    "AAPL": {
+      "close": 337.3299865722656,
+      "source": "carried-weekend",
+      "asOf": "2026-12-31"
+    },
+    "TSLA": {
+      "close": 389.989990234375,
+      "source": "carried-weekend",
+      "asOf": "2026-12-31"
+    },
+    "GOOGL": {
+      "close": 281.25,
+      "source": "carried-weekend",
+      "asOf": "2026-12-31"
+    },
+    "META": {
+      "close": 703.1300048828125,
+      "source": "carried-weekend",
+      "asOf": "2026-12-31"
+    },
+    "MSFT": {
+      "close": 457.30999755859375,
+      "source": "carried-weekend",
+      "asOf": "2026-12-31"
+    },
+    "AMZN": {
+      "close": 270.0199890136719,
+      "source": "carried-weekend",
+      "asOf": "2026-12-31"
+    },
+    "AMD": {
+      "close": 466.3699951171875,
+      "source": "carried-weekend",
+      "asOf": "2026-12-31"
+    },
+    "NFLX": {
+      "close": 62.34000015258789,
+      "source": "carried-weekend",
+      "asOf": "2026-12-31"
+    },
+    "PLTR": {
+      "close": 210.5399932861328,
+      "source": "carried-weekend",
+      "asOf": "2026-12-31"
+    }
+  },
+  "prevCloses": {
+    "NVDA": 134.85000610351562,
+    "AAPL": 337.3299865722656,
+    "TSLA": 389.989990234375,
+    "GOOGL": 281.25,
+    "META": 703.1300048828125,
+    "MSFT": 457.30999755859375,
+    "AMZN": 270.0199890136719,
+    "AMD": 466.3699951171875,
+    "NFLX": 62.34000015258789,
+    "PLTR": 210.5399932861328
+  },
+  "prevClosesMeta": {
+    "NVDA": {
+      "symbol": "NVDA",
+      "close": 134.85000610351562,
+      "source": "yahoo",
+      "asOf": "2026-12-31"
+    },
+    "AAPL": {
+      "symbol": "AAPL",
+      "close": 337.3299865722656,
+      "source": "yahoo",
+      "asOf": "2026-12-31"
+    },
+    "TSLA": {
+      "symbol": "TSLA",
+      "close": 389.989990234375,
+      "source": "yahoo",
+      "asOf": "2026-12-31"
+    },
+    "GOOGL": {
+      "symbol": "GOOGL",
+      "close": 281.25,
+      "source": "yahoo",
+      "asOf": "2026-12-31"
+    },
+    "META": {
+      "symbol": "META",
+      "close": 703.1300048828125,
+      "source": "yahoo",
+      "asOf": "2026-12-31"
+    },
+    "MSFT": {
+      "symbol": "MSFT",
+      "close": 457.30999755859375,
+      "source": "yahoo",
+      "asOf": "2026-12-31"
+    },
+    "AMZN": {
+      "symbol": "AMZN",
+      "close": 270.0199890136719,
+      "source": "yahoo",
+      "asOf": "2026-12-31"
+    },
+    "AMD": {
+      "symbol": "AMD",
+      "close": 466.3699951171875,
+      "source": "yahoo",
+      "asOf": "2026-12-31"
+    },
+    "NFLX": {
+      "symbol": "NFLX",
+      "close": 62.34000015258789,
+      "source": "yahoo",
+      "asOf": "2026-12-31"
+    },
+    "PLTR": {
+      "symbol": "PLTR",
+      "close": 210.5399932861328,
+      "source": "yahoo",
+      "asOf": "2026-12-31"
+    }
+  },
+  "note": "Weekend carry: Friday closes reused, no onchain settle."
+}
